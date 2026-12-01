@@ -241,6 +241,10 @@ class _DetectScrollState extends State<DetectScroll> {
   }
 
   bool _onNotification(ScrollMetricsNotification notification) {
+    // Only the closest scrollable descendant is detected. Notifications from
+    // scrollables nested inside it (depth > 0) are ignored.
+    if (notification.depth != 0) return widget.cancelNotificationBubbling;
+
     final metrics = notification.metrics;
 
     canScrollNotifier.value = metrics.hasContentDimensions && metrics.maxScrollExtent > 0;
