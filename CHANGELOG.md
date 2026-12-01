@@ -2,6 +2,14 @@ Sponsored by [MyText.ai](https://mytext.ai)
 
 [![](./example/SponsoredByMyTextAi.jpg)](https://mytext.ai)
 
+## 13.3.4
+
+* Fix: `DetectScroll` now only reacts to its closest scrollable descendant, as documented.
+  Before, scrollables nested inside it (for example, a horizontal list inside a vertical
+  list) would also change `canScroll` and call `onChange`. For example, when the nested
+  list stopped overflowing, `canScroll` became false, although the outer list could still
+  scroll. To detect a nested scrollable, wrap it with its own `DetectScroll`.
+
 ## 13.3.2
 
 * `WrapSuper` now supports right-to-left text
